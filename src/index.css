@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #111D1C;
+  --color-ink-soft: #1E2E2D;
+  --color-accent: #E05A47;
+  --color-canvas: #E8ECEB;
+  --color-bg-subtle: #F5F7F6;
+  --color-hadir: #4A907E;
+  --color-sakit: #D99B26;
+  --color-izin: #5A6978;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #E8ECEB;
+    color: #111D1C;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print stylesheet for A4 fallback */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 16mm;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
